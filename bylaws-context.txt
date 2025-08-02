@@ -1,0 +1,95 @@
+ISOC HAWAII CHAPTER BYLAWS - CONTEXT FOR AI AGENT
+
+ORGANIZATION OVERVIEW:
+- Name: Internet Society Hawaii Chapter (ISOC Hawaii Chapter)
+- Type: Hawaii nonprofit corporation, 501(c)(3) tax-exempt
+- Purpose: Advance Internet Society's goals through local Hawaii presence, digital skills education, cyber safety, community broadband support
+
+KEY GOVERNANCE STRUCTURE:
+
+MEMBERSHIP CLASSES:
+1. Voting Members: Internet Society members in Hawaii geographic region
+2. Non-Voting Members: Internet Society members outside Hawaii
+- All members must also be Internet Society members
+- Members in "good standing" have full benefits and voting rights
+
+OFFICERS (3-year terms):
+- President: General supervision, presides at meetings, ensures compliance
+- Vice-President: Assists President (optional position)
+- Treasurer: Financial oversight, prepares annual reports, maintains records, works with CPA for tax filings
+- Secretary: Maintains records, meeting minutes, provides meeting notices
+- All officers must be ISOC Hawaii Chapter members in good standing
+
+BOARD OF DIRECTORS (Executive Council):
+- Minimum 3 directors, all must be members in good standing
+- 3-year terms, eligible for successive terms
+- Voting Members elect directors at annual meetings
+- Powers: Manage corporate affairs, create committees, financial oversight
+- Quorum: Majority of directors for decision-making
+
+MEETINGS:
+- Annual Membership Meeting required each tax year
+- Board meetings: Regular (if scheduled) or special (2+ days notice)
+- Member meetings: 10-60 days advance notice required
+- Quorum for Members: 10% of voting members OR 10 members (whichever greater)
+- All meetings must be open and accessible to Internet Society members
+
+COMMITTEES:
+1. Board Committees: Exercise Board authority, directors only
+2. Advisory Committees: Non-Board members allowed, advisory capacity only
+- Standing committees: Permanent existence
+- Temporary committees: President may appoint with Executive Council advice
+
+FINANCIAL MANAGEMENT:
+- Treasurer manages receipts, custody, disbursements
+- Board authorizes expenditures (recorded in minutes)
+- Annual dues set by Executive Council
+- No distributions to members/directors/officers allowed
+- No loans to directors/officers
+
+VOTING AND AMENDMENTS:
+- Each voting member gets one vote
+- Bylaw amendments: Board majority OR Member 2/3 majority
+- Internet Society must approve bylaw changes before member vote
+- Proxy voting allowed if Board authorizes
+- Written consent voting: 80% member approval required
+
+DISSOLUTION:
+- Requires: Executive Council unanimous agreement + majority member vote
+- 30-day advance notice to all members required
+- Assets distributed to Internet Society or other 501(c)(3) organizations
+
+COMPLIANCE REQUIREMENTS:
+- File Hawaii annual report by March 31
+- Maintain registered agent and mailing address
+- Register with Hawaii Attorney General before solicitation
+- Provide public access to IRS forms and exemption documents
+- No political campaign intervention
+- Limited legislative/lobbying activity
+- Manage conflicts of interest per policy
+
+MEMBERSHIP RIGHTS:
+- Inspect bylaws, articles, meeting minutes, financial statements
+- Receive financial reports upon written request
+- Attend all meetings
+- Vote on member matters (voting members only)
+- Request special meetings (5% of voting members can call)
+
+OFFICER DUTIES DETAIL:
+- President: Supervises chapter, ensures legal compliance, presides at meetings
+- Treasurer: Collects dues, pays bills, maintains financial records, prepares annual financial report, submits reports to Internet Society
+- Secretary: Provides meeting notices, maintains corporate records, prepares meeting minutes
+- All officers serve without pay (expenses and insurance allowed)
+
+REMOVAL/RESIGNATION:
+- Officers: Board may remove with/without cause anytime
+- Directors: Voting members may remove without cause
+- Members: Can resign anytime with written notice
+- Expulsion: Must follow fair procedures with 15+ days notice and opportunity to be heard
+
+EMERGENCY POWERS:
+- If quorum cannot assemble due to catastrophe
+- May modify succession, relocate offices, adjust meeting requirements
+- Good faith emergency actions bind organization
+
+This document serves as the complete knowledge base for answering questions about ISOC Hawaii Chapter governance, procedures, membership, and operations.

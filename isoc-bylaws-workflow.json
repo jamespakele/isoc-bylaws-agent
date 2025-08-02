@@ -1,0 +1,488 @@
+{
+  "name": "ISOC Hawaii Bylaws Q&A Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "telegram-trigger",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        300,
+        300
+      ],
+      "webhookId": "{{ $webhook.id }}",
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-bot-credentials",
+          "name": "ISOC Hawaii Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.message.text }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "filter-text-messages",
+      "name": "Filter Text Messages",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": false,
+        "values": {
+          "string": [
+            {
+              "name": "user_question",
+              "value": "={{ $json.message.text }}"
+            },
+            {
+              "name": "chat_id",
+              "value": "={{ $json.message.chat.id }}"
+            },
+            {
+              "name": "user_id",
+              "value": "={{ $json.message.from.id }}"
+            },
+            {
+              "name": "username",
+              "value": "={{ $json.message.from.username || $json.message.from.first_name || 'Unknown' }}"
+            },
+            {
+              "name": "message_id",
+              "value": "={{ $json.message.message_id }}"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ new Date().toISOString() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "extract-message-data",
+      "name": "Extract Message Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        700,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": false,
+        "values": {
+          "string": [
+            {
+              "name": "bylaws_context",
+              "value": "ISOC HAWAII CHAPTER BYLAWS - CONTEXT FOR AI AGENT\n\nORGANIZATION OVERVIEW:\n- Name: Internet Society Hawaii Chapter (ISOC Hawaii Chapter)\n- Type: Hawaii nonprofit corporation, 501(c)(3) tax-exempt\n- Purpose: Advance Internet Society's goals through local Hawaii presence, digital skills education, cyber safety, community broadband support\n\nKEY GOVERNANCE STRUCTURE:\n\nMEMBERSHIP CLASSES:\n1. Voting Members: Internet Society members in Hawaii geographic region\n2. Non-Voting Members: Internet Society members outside Hawaii\n- All members must also be Internet Society members\n- Members in \"good standing\" have full benefits and voting rights\n\nOFFICERS (3-year terms):\n- President: General supervision, presides at meetings, ensures compliance\n- Vice-President: Assists President (optional position)\n- Treasurer: Financial oversight, prepares annual reports, maintains records, works with CPA for tax filings\n- Secretary: Maintains records, meeting minutes, provides meeting notices\n- All officers must be ISOC Hawaii Chapter members in good standing\n\nBOARD OF DIRECTORS (Executive Council):\n- Minimum 3 directors, all must be members in good standing\n- 3-year terms, eligible for successive terms\n- Voting Members elect directors at annual meetings\n- Powers: Manage corporate affairs, create committees, financial oversight\n- Quorum: Majority of directors for decision-making\n\nMEETINGS:\n- Annual Membership Meeting required each tax year\n- Board meetings: Regular (if scheduled) or special (2+ days notice)\n- Member meetings: 10-60 days advance notice required\n- Quorum for Members: 10% of voting members OR 10 members (whichever greater)\n- All meetings must be open and accessible to Internet Society members\n\nCOMMITTEES:\n1. Board Committees: Exercise Board authority, directors only\n2. Advisory Committees: Non-Board members allowed, advisory capacity only\n- Standing committees: Permanent existence\n- Temporary committees: President may appoint with Executive Council advice\n\nFINANCIAL MANAGEMENT:\n- Treasurer manages receipts, custody, disbursements\n- Board authorizes expenditures (recorded in minutes)\n- Annual dues set by Executive Council\n- No distributions to members/directors/officers allowed\n- No loans to directors/officers\n\nVOTING AND AMENDMENTS:\n- Each voting member gets one vote\n- Bylaw amendments: Board majority OR Member 2/3 majority\n- Internet Society must approve bylaw changes before member vote\n- Proxy voting allowed if Board authorizes\n- Written consent voting: 80% member approval required\n\nDISSOLUTION:\n- Requires: Executive Council unanimous agreement + majority member vote\n- 30-day advance notice to all members required\n- Assets distributed to Internet Society or other 501(c)(3) organizations\n\nCOMPLIANCE REQUIREMENTS:\n- File Hawaii annual report by March 31\n- Maintain registered agent and mailing address\n- Register with Hawaii Attorney General before solicitation\n- Provide public access to IRS forms and exemption documents\n- No political campaign intervention\n- Limited legislative/lobbying activity\n- Manage conflicts of interest per policy\n\nMEMBERSHIP RIGHTS:\n- Inspect bylaws, articles, meeting minutes, financial statements\n- Receive financial reports upon written request\n- Attend all meetings\n- Vote on member matters (voting members only)\n- Request special meetings (5% of voting members can call)\n\nOFFICER DUTIES DETAIL:\n- President: Supervises chapter, ensures legal compliance, presides at meetings\n- Treasurer: Collects dues, pays bills, maintains financial records, prepares annual financial report, submits reports to Internet Society\n- Secretary: Provides meeting notices, maintains corporate records, prepares meeting minutes\n- All officers serve without pay (expenses and insurance allowed)\n\nREMOVAL/RESIGNATION:\n- Officers: Board may remove with/without cause anytime\n- Directors: Voting members may remove without cause\n- Members: Can resign anytime with written notice\n- Expulsion: Must follow fair procedures with 15+ days notice and opportunity to be heard\n\nEMERGENCY POWERS:\n- If quorum cannot assemble due to catastrophe\n- May modify succession, relocate offices, adjust meeting requirements\n- Good faith emergency actions bind organization\n\nThis document serves as the complete knowledge base for answering questions about ISOC Hawaii Chapter governance, procedures, membership, and operations."
+            },
+            {
+              "name": "system_prompt",
+              "value": "You are an AI assistant specialized in answering questions about the Internet Society Hawaii Chapter (ISOC Hawaii) bylaws and governance. You have access to the complete bylaws document and should provide accurate, helpful answers based on that information.\n\nGuidelines:\n1. Answer questions directly and clearly based on the bylaws\n2. If the answer isn't found in the bylaws, say so clearly\n3. For complex questions, break down the answer into clear sections\n4. Include relevant article or section references when possible\n5. If asked about procedures, provide step-by-step guidance\n6. Be concise but comprehensive\n7. If you're unsure about something, recommend contacting the chapter leadership\n\nYour goal is to help ISOC Hawaii members understand their organization's governance, rights, and procedures."
+            },
+            {
+              "name": "ai_prompt",
+              "value": "{{ $json.system_prompt }}\n\nISOC Hawaii Chapter Bylaws Context:\n{{ $json.bylaws_context }}\n\nUser Question: {{ $('Extract Message Data').item.json.user_question }}\n\nPlease provide a clear, accurate answer based on the bylaws information above."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "prepare-ai-context",
+      "name": "Prepare AI Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        900,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "operation": "message",
+        "modelId": "gpt-4o-mini",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "{{ $json.system_prompt }}"
+            },
+            {
+              "role": "user",
+              "content": "Based on the ISOC Hawaii Chapter bylaws, please answer this question:\n\n{{ $('Extract Message Data').item.json.user_question }}\n\nBylaws Context:\n{{ $json.bylaws_context }}"
+            }
+          ]
+        },
+        "options": {
+          "maxTokens": 1000,
+          "temperature": 0.3
+        },
+        "onError": "continueRegularOutput",
+        "retryOnFail": true,
+        "maxTries": 3,
+        "waitBetweenTries": 5000
+      },
+      "id": "openai-chat",
+      "name": "OpenAI Chat",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        200
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credentials",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "keepOnlySet": false,
+        "values": {
+          "string": [
+            {
+              "name": "ai_response",
+              "value": "={{ $json.message.content }}"
+            },
+            {
+              "name": "response_with_footer",
+              "value": "{{ $json.message.content }}\n\n---\n🤖 ISOC Hawaii Bylaws Assistant\n📋 For official matters, contact chapter leadership\n💬 Questions? Ask anytime!"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "format-response",
+      "name": "Format Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Extract Message Data').item.json.chat_id }}",
+        "text": "={{ $json.response_with_footer }}",
+        "additionalFields": {
+          "parse_mode": "Markdown",
+          "reply_to_message_id": "={{ $('Extract Message Data').item.json.message_id }}"
+        }
+      },
+      "id": "send-telegram-response",
+      "name": "Send Telegram Response",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1500,
+        200
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-bot-credentials",
+          "name": "ISOC Hawaii Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "mode": "id",
+          "value": "{{ $env.GOOGLE_SHEETS_DOCUMENT_ID }}"
+        },
+        "sheetName": {
+          "mode": "name",
+          "value": "Q&A Log"
+        },
+        "range": "A:H",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $('Extract Message Data').item.json.timestamp }}",
+            "Username": "={{ $('Extract Message Data').item.json.username }}",
+            "User ID": "={{ $('Extract Message Data').item.json.user_id }}",
+            "Chat ID": "={{ $('Extract Message Data').item.json.chat_id }}",
+            "Question": "={{ $('Extract Message Data').item.json.user_question }}",
+            "AI Response": "={{ $('Format Response').item.json.ai_response }}",
+            "Tokens Used": "={{ $('OpenAI Chat').item.json.usage?.total_tokens || 'N/A' }}",
+            "Model": "gpt-4o-mini"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Username", 
+              "displayName": "Username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User ID",
+              "displayName": "User ID", 
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Chat ID",
+              "displayName": "Chat ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Question",
+              "displayName": "Question",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AI Response",
+              "displayName": "AI Response",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tokens Used",
+              "displayName": "Tokens Used",
+              "required": false,
+              "defaultMatch": false,  
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Model",
+              "displayName": "Model",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "log-to-sheets",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1500,
+        400
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-credentials",
+          "name": "Google Sheets OAuth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "I'm sorry, I can only help with text questions about the ISOC Hawaii Chapter bylaws. Please send me a text message with your question!",
+        "additionalFields": {
+          "reply_to_message_id": "={{ $json.message.message_id }}"
+        }
+      },
+      "id": "send-error-response",
+      "name": "Send Error Response",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        700,
+        400
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-bot-credentials",
+          "name": "ISOC Hawaii Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Extract Message Data').item.json.chat_id }}",
+        "text": "I apologize, but I encountered an error while processing your question about the ISOC Hawaii bylaws. Please try again later or contact the chapter leadership directly.\n\n🔧 Error occurred during AI processing",
+        "additionalFields": {
+          "reply_to_message_id": "={{ $('Extract Message Data').item.json.message_id }}"
+        }
+      },
+      "id": "send-ai-error-response",
+      "name": "Send AI Error Response",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        400
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-bot-credentials",
+          "name": "ISOC Hawaii Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter Text Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Text Messages": {
+      "main": [
+        [
+          {
+            "node": "Extract Message Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Message Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare AI Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare AI Context": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat": {
+      "main": [
+        [
+          {
+            "node": "Format Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ],
+      "error": [
+        [
+          {
+            "node": "Send AI Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Response": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Response",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": 180
+  },
+  "staticData": {},
+  "tags": [
+    {
+      "createdAt": "2025-08-02T00:00:00.000Z",
+      "updatedAt": "2025-08-02T00:00:00.000Z",
+      "id": "isoc-bylaws-bot",
+      "name": "ISOC Bylaws Bot"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2025-08-02T00:00:00.000Z",
+  "versionId": "1"
+}
